@@ -1,0 +1,39 @@
+﻿@model LinQinShop.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Tạo hóa đơn";
+}
+
+<h2>Tạo hóa đơn</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label>Khách hàng</label>
+        <select asp-for="MaKH" class="form-control">
+            <option value="">-- Chọn khách hàng --</option>
+            @foreach (var kh in ViewBag.KhachHangs)
+            {
+                <option value="@kh.MaKH">@kh.TenKH</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Nhân viên</label>
+        <select asp-for="MaNV" class="form-control">
+            <option value="">-- Chọn nhân viên --</option>
+            @foreach (var nv in ViewBag.NhanViens)
+            {
+                <option value="@nv.MaNV">@nv.TenNV</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TongTien"></label>
+        <input asp-for="TongTien" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

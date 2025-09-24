@@ -1,0 +1,17 @@
+﻿@model LinQinShop.Models.DanhMuc
+
+@{
+    ViewData["Title"] = "Thêm danh mục";
+}
+
+<h2>Thêm danh mục</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="TenDM"></label>
+        <input asp-for="TenDM" class="form-control" />
+        <span asp-validation-for="TenDM" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

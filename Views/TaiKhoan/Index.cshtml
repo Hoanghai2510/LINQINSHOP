@@ -1,0 +1,30 @@
+﻿@model IEnumerable<LinQinShop.Models.TaiKhoan>
+
+@{
+    ViewData["Title"] = "Danh sách tài khoản";
+}
+
+<h2>Danh sách tài khoản</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên đăng nhập</th>
+            <th>Vai trò</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenDangNhap</td>
+                <td>@item.VaiTro</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.MaTK" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a asp-action="Delete" asp-route-id="@item.MaTK" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

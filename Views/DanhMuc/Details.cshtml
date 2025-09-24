@@ -1,0 +1,17 @@
+﻿@model LinQinShop.Models.DanhMuc
+
+@{
+    ViewData["Title"] = "Chi tiết danh mục";
+}
+
+<h2>Chi tiết danh mục</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Tên danh mục</dt>
+        <dd class="col-sm-10">@Model.TenDM</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.MaDM" class="btn btn-warning">Sửa</a>
+<a asp-action="Index" class="btn btn-secondary">Quay lại</a>

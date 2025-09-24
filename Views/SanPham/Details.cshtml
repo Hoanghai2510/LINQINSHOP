@@ -1,0 +1,48 @@
+﻿@model LinQinShop.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<div class="container mt-4">
+    @if (Model == null)
+    {
+        <div class="alert alert-danger">
+            <h4>Không tìm thấy sản phẩm</h4>
+            <a href="/SanPham" class="btn btn-primary">Quay lại danh sách</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Ảnh sản phẩm -->
+            <div class="col-md-6 text-center">
+                <img src="@Url.Content(Model.HinhAnh ?? "/images/no-image.png")" 
+                     alt="@Model.TenSP" 
+                     class="img-fluid rounded shadow-lg"
+                     style="max-height: 420px; object-fit: contain;"
+                     onerror="this.onerror=null;this.src='/images/no-image.png';" />
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-3">@Model.TenSP</h2>
+                <h4 class="text-danger fw-bold mb-3">@string.Format("{0:N0} đ", Model.Gia)</h4>
+
+                <p class="lead mb-4">
+                    @(Model.MoTa ?? "Chưa có mô tả")
+                </p>
+
+                <p class="mb-2"><strong>Màu sắc:</strong> @(Model.MauSac ?? "Chưa xác định")</p>
+                <p class="mb-2"><strong>Kích thước:</strong> @(Model.KichThuoc ?? "Chưa xác định")</p>
+                <p class="mb-4"><strong>Tồn kho:</strong> @Model.TonKho</p>
+
+                <!-- Nút hành động -->
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn btn-primary btn-lg">🛒 Thêm vào giỏ</a>
+                    <a href="/SanPham" class="btn btn-outline-secondary btn-lg">⬅ Quay lại</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

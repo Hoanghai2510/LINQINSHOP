@@ -1,0 +1,65 @@
+﻿@model LinQinShop.Models.SanPham
+
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<h2>Sửa sản phẩm</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="MaSP" />
+
+    <div class="form-group">
+        <label asp-for="TenSP"></label>
+        <input asp-for="TenSP" class="form-control" />
+        <span asp-validation-for="TenSP" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Gia"></label>
+        <input asp-for="Gia" class="form-control" />
+        <span asp-validation-for="Gia" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TonKho"></label>
+        <input asp-for="TonKho" class="form-control" />
+        <span asp-validation-for="TonKho" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="KichThuoc"></label>
+        <input asp-for="KichThuoc" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MauSac"></label>
+        <input asp-for="MauSac" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MoTa"></label>
+        <textarea asp-for="MoTa" class="form-control"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Danh mục</label>
+        <select asp-for="MaDM" class="form-control">
+            <option value="">-- Chọn danh mục --</option>
+            @foreach (var dm in ViewBag.DanhMucs)
+            {
+                if (dm.MaDM == Model.MaDM)
+                {
+                    <option value="@dm.MaDM" selected>@dm.TenDM</option>
+                }
+                else
+                {
+                    <option value="@dm.MaDM">@dm.TenDM</option>
+                }
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cập nhật</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

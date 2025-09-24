@@ -1,0 +1,38 @@
+﻿@model IEnumerable<LinQinShop.Models.HoaDon>
+
+@{
+    ViewData["Title"] = "Danh sách hóa đơn";
+}
+
+<h2>Danh sách hóa đơn</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Tạo hóa đơn</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ngày lập</th>
+            <th>Khách hàng</th>
+            <th>Nhân viên</th>
+            <th>Tổng tiền</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NgayLap.ToString("dd/MM/yyyy")</td>
+                <td>@item.KhachHang?.TenKH</td>
+                <td>@item.NhanVien?.TenNV</td>
+                <td>@item.TongTien.ToString("N0") đ</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.MaHD" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a asp-action="Delete" asp-route-id="@item.MaHD" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
